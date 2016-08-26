@@ -38,7 +38,6 @@ Le proprietà pubbliche devono essere definite come quando si implementa INotify
 ###*Add Collection*
 
 Le collezioni pubbliche debbpono essere di tipo *Mvb.Core.Components.MvbCollection.*
-Maggiori informazioni su *MvbCollection* possono essere trovate QUI.
 
 	public class HelloWorldModelBinder: MvbBase 
 		{
@@ -114,7 +113,6 @@ I metodi di input sono prevalentemente *void* e possono essere *fire & forget*.
 ###*Interact between ModelBinder*
 
 Un ModelBinder può comunicare con gli altri esclusivamente attraverso l'helper Publisher/Subscriber *MvbMessenger*.
-More info HERE.
 
 	public class HelloWorldModelBinder: MvbBase 
 		{
@@ -165,7 +163,6 @@ More info HERE.
 ###*Expose MvbAction to top layers*
 
 Per notificare propri eventi/errori un ModelBinder può utilizzare l'oggetto *MvbAction*.
-More info HERE.
 
 	public class HelloWorldModelBinder: MvbBase 
 		{
@@ -236,7 +233,6 @@ More info HERE.
 ###*Suggestion*
 
 This layer is a perfect place for *Dependency Injection*!
-More info HERE.
 
 	public class HelloWorldModelBinder: MvbBase 
 		{
