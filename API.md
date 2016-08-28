@@ -19,7 +19,7 @@
     void RunCollection<TSource>(Expression<Func<TSource, object>> property, MvbCollectionUpdateArgs args);
     void RunCollection(string property, MvbCollectionUpdateArgs args);
 
-        public void ClearActions();
+        void ClearActions();
 
 ##*MvbActions*
 
@@ -33,8 +33,8 @@
 
 ##*MvbCollection`<`T`> `*
 
-    public void AddRange(IEnumerable<T> range);
-    public void Reset(IEnumerable<T> range);
+    void AddRange(IEnumerable<T> range);
+    void Reset(IEnumerable<T> range);
 
 ##*MvbMessenger*
 
