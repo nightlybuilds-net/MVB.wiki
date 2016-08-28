@@ -2,8 +2,8 @@
 
 ###*Create a ModelBinder*
 
-Il componente ModelBinder deve estendere il tipo *Mvb.Core.Base.MvbBase*
-Come ultima istruzione all'interno del costruttore chiamare base.InitBinder();
+The ModelBinder component should extend the type *Mvb.Core.Base.MvbBase* and
+as the last statement inside the constructor must call *base.InitBinder ( ) ;*
 
 	public class HelloWorldModelBinder: MvbBase 
 	{
@@ -17,7 +17,7 @@ Come ultima istruzione all'interno del costruttore chiamare base.InitBinder();
 
 ###*Create Properties*
 
-Le proprietà pubbliche devono essere definite come quando si implementa INotifyPropertyChanged.
+Public properties should be defined as when you implement INotifyPropertyChanged .
 
 	public class HelloWorldModelBinder: MvbBase 
 		{
@@ -37,7 +37,7 @@ Le proprietà pubbliche devono essere definite come quando si implementa INotify
 
 ###*Add Collection*
 
-Le collezioni pubbliche debbpono essere di tipo *Mvb.Core.Components.MvbCollection.*
+Public collections should be of type *Mvb.Core.Components.MvbCollection .*
 
 	public class HelloWorldModelBinder: MvbBase 
 		{
@@ -65,7 +65,7 @@ Le collezioni pubbliche debbpono essere di tipo *Mvb.Core.Components.MvbCollecti
 
 ###*Input*
 
-I metodi di input sono prevalentemente *void* e possono essere *fire & forget*.
+The input methods are mostly *void* and  should be *fire & forget* .
 
 	public class HelloWorldModelBinder: MvbBase 
 		{
@@ -112,7 +112,7 @@ I metodi di input sono prevalentemente *void* e possono essere *fire & forget*.
 
 ###*Interact between ModelBinder*
 
-Un ModelBinder può comunicare con gli altri esclusivamente attraverso l'helper Publisher/Subscriber *MvbMessenger*.
+A ModelBinder can communicate with others only through the helper Publisher / Subscriber *MvbMessenger*.
 
 	public class HelloWorldModelBinder: MvbBase 
 		{
@@ -162,7 +162,7 @@ Un ModelBinder può comunicare con gli altri esclusivamente attraverso l'helper 
 
 ###*Expose MvbAction to top layers*
 
-Per notificare propri eventi/errori un ModelBinder può utilizzare l'oggetto *MvbAction*.
+To notify their events/errors a ModelBinder can use the object *MvbAction* .
 
 	public class HelloWorldModelBinder: MvbBase 
 		{
