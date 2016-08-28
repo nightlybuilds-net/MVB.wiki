@@ -1,13 +1,13 @@
 #ModelBinder Usage API
 
-I ModelBinders sono utilizzati dallo strato applicativo più alto che è specifico per piattaforma (WinForm, WPF, UWP, Android, iOS, MacOs..) quindi il codice seguente è pseudocodice per simulare aggiornamenti di interfaccia.
+The ModelBinders are used by the higher layer application that is specific to the platform ( WinForm , WPF , UWP , Android , iOS , MacOS .. ) so the following code is pseudocode to simulate interface updates .
 
-*Nota bene:*
-**Quando scrivi azioni di aggiornamento di interfaccia non devi preoccuparti del thread chiamante (*accessed from a thread other than the thread it was created on* [vi è familiare?]).. tutte le azioni definite come descritto qui sotto vengono eseguite sul thread corretto a seconda della piattaforma che state utilizzando.**
+*Note:*
+**When you write the interface update actions you need not worry of the calling thread ( *accessed from a thread other than the thread it was created on* [ is familiar to you ? ] ) .. All actions defined as described below are performed on the correct thread depending on the platform you're using.**
 
 ### UI Reactions
-Lo strato di interfaccia dovrà utilizzare i componenti dello strato ModelBinder per aggiornare la UI.
-Per fare questo dovrà recuperare l'istanza del (o dei) ModelBinder necessari per la porzione di interfaccia gestita.
+The interface layer must use the ModelBinder layer components to update the UI .
+To do this will have to retrieve the instance of  ModelBinder/s required for the managed interface portion.
 
 	public class TopLayer : PlatformView
 	{
@@ -20,7 +20,7 @@ Per fare questo dovrà recuperare l'istanza del (o dei) ModelBinder necessari pe
 	}
 
 ### Add UI Reaction on property
-Per ogni proprietà che coinvolge l'interfaccia possiamo definire una serie di azioni.
+For each property that involves the interface can define a set of actions .
 
 	this._modelBinder.Binder.AddAction<MyCustomModelBinder>(b => b.IsBusy, () =>
 	   {
@@ -31,11 +31,10 @@ Per ogni proprietà che coinvolge l'interfaccia possiamo definire una serie di a
 	   });
 
 ### Add UI Reaction on collection
-Per ogni proprietà che coinvolge l'interfaccia possiamo definire una serie di azioni.
-Utilizzando *AddActionOnCollection* possiamo definire le azioni da eseguire quando:
+Using *AddActionOnCollection* we can define the actions to run when:
 
- - *La collezione viene modificata (Add/Remove/AddRange..)*
- - *Una proprietà di un elemento all'interno della collezione viene modificato (solo se l'elemento implemente IMvbPropertyChanged)*
+ - *The collection is edited (Add/Remove/AddRange..)*
+ - *A property of an element inside the collection is changed (only if the element implement IMvbPropertyChanged)*
 
 		//Actions for 'MyMvbCollection'
 		this._modelBinder.Binder.AddActionForCollection<MyCustomModelBinder>(b => b.MyMvbCollection, args =>
@@ -76,8 +75,9 @@ Utilizzando *AddActionOnCollection* possiamo definire le azioni da eseguire quan
 
 
 ### Manually run
-A volte è necessario sincronizzare il ModelBinder con la vista.
-E' possibile esplicitare le azioni collegate ad una proprietà con:
+
+Sometimes it is necessary to synchronize the ModelBinder with the view.
+It is possible to run the actions related to a property with :
 
 
 	//MANUAL RUN FOR FIRST ASSIGNMENT
@@ -87,7 +87,8 @@ This will run every action registered on *MyProperty* property
 
 
 ###Use MvbAction
-Per permettere all'interfaccia utente di rispondere a MvbAction è sufficiente:
+
+To allow the user interface to answer MvbAction simply :
 
 	//MvbAction
 	this._myBinder.OnBinderError.Add(ex =>
