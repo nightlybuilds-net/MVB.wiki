@@ -153,7 +153,7 @@ A ModelBinder can communicate with others only through the helper Publisher / Su
 					await Task.Delay(1500);
 					this.OutPut = $"Hi {foo}!!!";
 					//Notify i do my work to other ModelBinders
-					MvbMessenger.Send(this, "sayHelloDone", this.OutPut);
+					base.Send(this, "sayHelloDone", this.OutPut);
 					this.IsBusy  =false;
 				}).ConfigureAwait(false);
 			}
@@ -210,7 +210,7 @@ To notify their events/errors a ModelBinder can use the object *MvbAction* .
 						await Task.Delay(1500);
 						this.OutPut = $"Hi {foo}!!!";
 						//Notify i do my work to other ModelBinders
-						MvbMessenger.Send(this, "sayHelloDone", this.OutPut);
+						base.Send(this, "sayHelloDone", this.OutPut);
 						//Notify for topLayers
 						this.OnJobDone.Invoke();
 						this.IsBusy  =false;
@@ -282,7 +282,7 @@ This layer is a perfect place for *Dependency Injection*!
 						await Task.Delay(1500);
 						this.OutPut = this._helloService.CreateText(foo);
 						//Notify i do my work to other ModelBinders
-						MvbMessenger.Send(this, "sayHelloDone", this.OutPut);
+						base.Send(this, "sayHelloDone", this.OutPut);
 						//Notify for topLayers
 						this.OnJobDone.Invoke();
 						this.IsBusy  =false;
