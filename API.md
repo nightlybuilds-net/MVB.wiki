@@ -4,6 +4,13 @@
 
 	MvBinder Binder { get; private set; }
 	protected void InitBinder();
+        void Send<TSender, TArgs>(TSender sender, string message, TArgs args);
+	void Send<TSender>(TSender sender, string message);
+	void Subscribe<TSender, TArgs>(object subscriber, string message, Action<TSender, TArgs> callback, TSender source = null);
+	void Subscribe<TSender>(object subscriber, string message, Action<TSender> callback, TSender source = null);
+	void Unsubscribe<TSender, TArgs>(object subscriber, string message);
+	void Unsubscribe<TSender>(object subscriber, string message);
+	void Reset();
 
 ##*MvBinder API*
 
